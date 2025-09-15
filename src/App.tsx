@@ -1,5 +1,4 @@
-import React from 'react';
-import { ThemeProvider } from './tokens/vanilla-extract';
+import { ThemeProvider } from './tokens/vanilla-extract/index';
 import { Dashboard } from './components/Dashboard';
 import './styles/global.css';
 

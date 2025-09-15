@@ -1,282 +1,180 @@
 import React from 'react';
-import { style, styleVariants } from '@vanilla-extract/css';
-import { useTheme, themeVars } from '../tokens/vanilla-extract';
+import { style } from '@vanilla-extract/css';
+import { useTheme, themeVars } from '../tokens/vanilla-extract/index';
 import { ThemeToggle } from './ThemeToggle';
-import { StatCard } from './StatCard';
-import { ProductCard } from './ProductCard';
 
-// 🎨 대시보드 레이아웃 스타일
-const dashboardLayout = style({
-  display: 'grid',
-  gridTemplateColumns: '280px 1fr',
-  gridTemplateRows: 'auto 1fr',
+const container = style({
   minHeight: '100vh',
   backgroundColor: themeVars.color.background,
   color: themeVars.color.onBackground,
-});
-
-const sidebar = style({
-  gridRow: '1 / 3',
-  backgroundColor: themeVars.color.surface,
-  borderRight: `1px solid ${themeVars.color.outline}`,
   padding: themeVars.spacing.large,
-  display: 'flex',
-  flexDirection: 'column',
-  gap: themeVars.spacing.base,
 });
 
 const header = style({
-  gridColumn: '2',
-  backgroundColor: themeVars.color.surfaceVariant,
-  borderBottom: `1px solid ${themeVars.color.outline}`,
   display: 'flex',
-  alignItems: 'center',
   justifyContent: 'space-between',
-  padding: `${themeVars.spacing.base} ${themeVars.spacing.large}`,
+  alignItems: 'center',
+  marginBottom: themeVars.spacing.large,
+  paddingBottom: themeVars.spacing.base,
+  borderBottom: '1px solid #e2e8f0',
 });
 
-const main = style({
-  gridColumn: '2',
-  gridRow: '2',
-  padding: themeVars.spacing.large,
-  overflow: 'auto',
-  display: 'flex',
-  flexDirection: 'column',
-  gap: themeVars.spacing.large,
+const title = style({
+  fontSize: themeVars.typography.heading1.fontSize,
+  fontWeight: themeVars.typography.heading1.fontWeight,
+  color: themeVars.color.primary[500],
+  margin: 0,
 });
 
-const logo = style({
-  fontSize: themeVars.typography.heading2.fontSize,
-  fontWeight: themeVars.typography.heading2.fontWeight,
-  color: themeVars.color.primary.500,
-  marginBottom: themeVars.spacing.base,
-});
-
-const navList = style({
-  listStyle: 'none',
-  display: 'flex',
-  flexDirection: 'column',
-  gap: themeVars.spacing.small,
-});
-
-const navItem = style({
-  padding: themeVars.spacing.small,
-  borderRadius: themeVars.borderRadius.medium,
-  color: themeVars.color.onSurface,
-  cursor: 'pointer',
-  transition: 'all 0.2s ease',
-  
-  ':hover': {
-    backgroundColor: themeVars.color.primary.100,
-    color: themeVars.color.primary.700,
-  },
-  
-  selectors: {
-    '&[data-active="true"]': {
-      backgroundColor: themeVars.color.primary.500,
-      color: themeVars.color.onPrimary,
-    }
-  }
-});
-
-const statsGrid = style({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-  gap: themeVars.spacing.base,
-});
-
-const productsGrid = style({
+const grid = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
   gap: themeVars.spacing.base,
+  marginBottom: themeVars.spacing.large,
 });
 
-const sectionTitle = style({
+const card = style({
+  backgroundColor: themeVars.color.surface,
+  padding: themeVars.spacing.large,
+  borderRadius: themeVars.borderRadius.large,
+  boxShadow: themeVars.shadow.medium,
+  border: '1px solid #e2e8f0',
+});
+
+const cardTitle = style({
   fontSize: themeVars.typography.heading2.fontSize,
   fontWeight: themeVars.typography.heading2.fontWeight,
-  color: themeVars.color.onBackground,
+  color: themeVars.color.onSurface,
   marginBottom: themeVars.spacing.base,
 });
 
-// 🚀 대시보드 컴포넌트
+const button = style({
+  backgroundColor: themeVars.color.primary[500],
+  color: themeVars.color.onPrimary,
+  border: 'none',
+  padding: '12px 24px',
+  borderRadius: themeVars.borderRadius.medium,
+  cursor: 'pointer',
+  fontSize: themeVars.typography.body.fontSize,
+  
+  ':hover': {
+    backgroundColor: themeVars.color.primary[600],
+  }
+});
+
 export const Dashboard: React.FC = () => {
   const { currentTheme, isDark } = useTheme();
-  const [activeNav, setActiveNav] = React.useState('dashboard');
-  
-  const stats = [
-    { label: '총 사용자', value: '1,234', trend: '+12%', status: 'success' as const },
-    { label: '활성 세션', value: '89', trend: '+5%', status: 'info' as const },
-    { label: '오류율', value: '0.1%', trend: '-2%', status: 'success' as const },
-    { label: '서버 상태', value: '정상', trend: '99.9%', status: 'success' as const }
-  ];
-
-  const products = [
-    {
-      id: 1,
-      title: 'UDS Design System',
-      description: 'All-in-One 토큰 시스템으로 일관된 디자인 구현',
-      price: 'Free',
-      image: '🎨',
-      status: 'active' as const
-    },
-    {
-      id: 2,
-      title: 'Vanilla Extract Tokens',
-      description: 'React 프로젝트를 위한 타입 안전한 CSS-in-JS',
-      price: 'Free',
-      image: '⚡',
-      status: 'active' as const
-    },
-    {
-      id: 3,
-      title: 'Web CSS Theme Manager',
-      description: '모든 프레임워크에서 사용 가능한 테마 시스템',
-      price: 'Free',
-      image: '🌐',
-      status: 'coming-soon' as const
-    }
-  ];
-
-  const navItems = [
-    { id: 'dashboard', label: '📊 대시보드', active: true },
-    { id: 'components', label: '🎨 컴포넌트', active: false },
-    { id: 'tokens', label: '🎯 토큰', active: false },
-    { id: 'themes', label: '🌙 테마', active: false },
-    { id: 'settings', label: '⚙️ 설정', active: false },
-  ];
 
   return (
-    <div className={dashboardLayout}>
-      {/* 🎨 사이드바 */}
-      <nav className={sidebar}>
-        <div className={logo}>
-          🎨 UDS Sample
-        </div>
-        
-        <ul className={navList}>
-          {navItems.map(item => (
-            <li 
-              key={item.id}
-              className={navItem}
-              data-active={activeNav === item.id}
-              onClick={() => setActiveNav(item.id)}
-            >
-              {item.label}
-            </li>
-          ))}
-        </ul>
-
-        <div style={{ 
-          marginTop: 'auto', 
-          padding: themeVars.spacing.base,
-          backgroundColor: themeVars.color.surfaceVariant,
-          borderRadius: themeVars.borderRadius.medium,
-          fontSize: themeVars.typography.caption.fontSize
-        }}>
-          <div>🎯 현재 테마</div>
-          <div style={{ 
-            color: themeVars.color.primary.500,
-            fontWeight: '600',
-            marginTop: themeVars.spacing.xs
-          }}>
-            {currentTheme}
-          </div>
-          <div style={{ marginTop: themeVars.spacing.xs }}>
-            {isDark ? '🌙 다크 모드' : '☀️ 라이트 모드'}
-          </div>
-        </div>
-      </nav>
-
-      {/* 🎯 헤더 */}
+    <div className={container}>
       <header className={header}>
-        <div>
-          <h1 style={{ 
-            fontSize: themeVars.typography.heading1.fontSize,
-            fontWeight: themeVars.typography.heading1.fontWeight,
-            color: themeVars.color.onBackground
-          }}>
-            UDS 토큰 시스템 샘플
-          </h1>
-          <p style={{ 
-            fontSize: themeVars.typography.caption.fontSize,
-            color: themeVars.color.onSurfaceVariant,
-            marginTop: themeVars.spacing.xs
-          }}>
-            Vanilla Extract All-in-One 시스템 데모
-          </p>
-        </div>
-        
+        <h1 className={title}>
+          🚀 UDS + Vanilla Extract 데모
+        </h1>
         <ThemeToggle />
       </header>
 
-      {/* 📊 메인 콘텐츠 */}
-      <main className={main}>
-        {/* 통계 카드들 */}
-        <section>
-          <h2 className={sectionTitle}>📊 실시간 통계</h2>
-          <div className={statsGrid}>
-            {stats.map((stat, index) => (
-              <StatCard key={index} {...stat} />
-            ))}
-          </div>
-        </section>
+      <div className={grid}>
+        <div className={card}>
+          <h2 className={cardTitle}>🎨 테마 시스템</h2>
+          <p style={{ color: themeVars.color.onSurface, marginBottom: themeVars.spacing.base }}>
+            현재 테마: <strong>{currentTheme}</strong>
+          </p>
+          <p style={{ color: themeVars.color.onSurface, marginBottom: themeVars.spacing.base }}>
+            모드: {isDark ? '🌙 다크 모드' : '☀️ 라이트 모드'}
+          </p>
+          <button className={button}>
+            테마 자동 적용 버튼
+          </button>
+        </div>
 
-        {/* 제품 카드들 */}
-        <section>
-          <h2 className={sectionTitle}>🚀 제품 목록</h2>
-          <div className={productsGrid}>
-            {products.map(product => (
-              <ProductCard key={product.id} {...product} />
-            ))}
-          </div>
-        </section>
-
-        {/* 테마 데모 섹션 */}
-        <section>
-          <h2 className={sectionTitle}>🎨 테마 시스템 데모</h2>
+        <div className={card}>
+          <h2 className={cardTitle}>⚡ 성능 최적화</h2>
+          <p style={{ color: themeVars.color.onSurface, marginBottom: themeVars.spacing.base }}>
+            CSS 변수 기반으로 빠른 테마 전환
+          </p>
           <div style={{
-            backgroundColor: themeVars.color.surface,
-            padding: themeVars.spacing.large,
-            borderRadius: themeVars.borderRadius.large,
-            border: `1px solid ${themeVars.color.outline}`
+            backgroundColor: themeVars.color.primary[100],
+            padding: themeVars.spacing.base,
+            borderRadius: themeVars.borderRadius.medium,
+            color: themeVars.color.primary[700],
           }}>
-            <h3 style={{ 
-              color: themeVars.color.primary.500,
-              marginBottom: themeVars.spacing.base,
-              fontSize: themeVars.typography.heading2.fontSize
-            }}>
-              🔥 실시간 테마 전환
-            </h3>
-            <p style={{ 
-              color: themeVars.color.onSurface,
-              lineHeight: themeVars.typography.body.lineHeight,
-              marginBottom: themeVars.spacing.base
-            }}>
-              위의 테마 토글을 사용해서 테마를 변경해보세요. 
-              모든 요소가 즉시 업데이트되는 것을 확인할 수 있습니다!
-            </p>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: themeVars.spacing.base,
-              marginTop: themeVars.spacing.base
-            }}>
-              {['primary', 'success', 'warning', 'error'].map(color => (
-                <div key={color} style={{
-                  padding: themeVars.spacing.base,
-                  backgroundColor: themeVars.color[color as keyof typeof themeVars.color],
-                  color: themeVars.color[`on${color.charAt(0).toUpperCase() + color.slice(1)}` as keyof typeof themeVars.color] || themeVars.color.onPrimary,
-                  borderRadius: themeVars.borderRadius.medium,
-                  textAlign: 'center',
-                  fontWeight: '600'
-                }}>
-                  {color.toUpperCase()}
-                </div>
-              ))}
-            </div>
+            이 박스도 테마에 따라 자동 변경됩니다!
           </div>
-        </section>
-      </main>
+        </div>
+
+        <div className={card}>
+          <h2 className={cardTitle}>🔥 타입 안전성</h2>
+          <p style={{ color: themeVars.color.onSurface, marginBottom: themeVars.spacing.base }}>
+            모든 토큰이 TypeScript로 자동 완성
+          </p>
+          <code style={{
+            backgroundColor: themeVars.color.surfaceVariant,
+            padding: themeVars.spacing.small,
+            borderRadius: themeVars.borderRadius.small,
+            color: themeVars.color.onSurfaceVariant,
+            fontSize: '14px',
+          }}>
+            themeVars.color.primary[500]
+          </code>
+        </div>
+
+        <div className={card}>
+          <h2 className={cardTitle}>🎯 개발 경험</h2>
+          <p style={{ color: themeVars.color.onSurface, marginBottom: themeVars.spacing.base }}>
+            하나의 import로 모든 기능 사용
+          </p>
+          <pre style={{
+            backgroundColor: themeVars.color.surfaceVariant,
+            padding: themeVars.spacing.base,
+            borderRadius: themeVars.borderRadius.medium,
+            color: themeVars.color.onSurfaceVariant,
+            fontSize: '12px',
+            overflow: 'auto',
+          }}>
+{`import { 
+  ThemeProvider, 
+  useTheme, 
+  themeVars 
+} from './tokens/vanilla-extract';`}
+          </pre>
+        </div>
+      </div>
+
+      <div className={card}>
+        <h2 className={cardTitle}>🌈 색상 팔레트</h2>
+        <p style={{ color: themeVars.color.onSurface, marginBottom: themeVars.spacing.base }}>
+          현재 테마의 색상들이 자동으로 표시됩니다
+        </p>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
+          gap: themeVars.spacing.small,
+        }}>
+          {[
+            { name: 'Primary', color: themeVars.color.primary[500], text: themeVars.color.onPrimary },
+            { name: 'Success', color: themeVars.color.success, text: themeVars.color.onSuccess },
+            { name: 'Warning', color: themeVars.color.warning, text: themeVars.color.onWarning },
+            { name: 'Error', color: themeVars.color.error, text: themeVars.color.onError },
+            { name: 'Info', color: themeVars.color.info, text: themeVars.color.onInfo },
+          ].map(item => (
+            <div
+              key={item.name}
+              style={{
+                backgroundColor: item.color,
+                color: item.text,
+                padding: themeVars.spacing.base,
+                borderRadius: themeVars.borderRadius.medium,
+                textAlign: 'center',
+                fontWeight: '600',
+                fontSize: themeVars.typography.caption.fontSize,
+              }}
+            >
+              {item.name}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
