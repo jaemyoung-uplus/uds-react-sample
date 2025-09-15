@@ -1,0 +1,75 @@
+import UIKit
+
+public class TokensLightCondensedBase {
+  // MARK: - Colors
+  public static let stateStatelayerPressedLow = Primitives.alphaBlack16
+  public static let stateStatelayerPressedHigh = Primitives.alphaWhite16
+  public static let stateStatelayerFocused = Primitives.bwLightBlack
+  public static let colorIconBaseInverted = Primitives.bwWhite
+  public static let colorIconBasePrimary = Primitives.bwLightBlack
+  public static let colorIconBaseSecondary = Primitives.naturalGrayLight500
+  public static let colorIconBaseWhite = Primitives.bwWhite
+  public static let colorIconBrandPrimary = Primitives.magentaLight300
+  public static let colorIconBrandPrimaryHigh = Primitives.magentaLight600
+  public static let colorIconBrandSecondary = Primitives.bwLightBlack
+  public static let colorFrameBaseHigh = Primitives.naturalGrayLight50
+  public static let colorFrameBaseLow = Primitives.naturalGrayLight10
+  public static let colorBackgroundBaseLow = Primitives.naturalGrayLight10
+  public static let colorBackgroundBaseLowLever1 = Primitives.naturalGrayLight10
+  public static let colorBackgroundBaseLowLever2 = Primitives.naturalGrayLight10
+  public static let colorBackgroundBaseHigh = Primitives.naturalGrayLight50
+  public static let colorBackgroundBaseHighLever1 = Primitives.naturalGrayLight50
+  public static let colorContainerBaseLow = Primitives.naturalGrayLight10
+  public static let colorContainerBaseLowLever1 = Primitives.naturalGrayLight10
+  public static let colorContainerBaseHigh = Primitives.naturalGrayLight50
+  public static let colorContainerBaseHighLever1 = Primitives.naturalGrayLight50
+  public static let colorContainerBaseHigher = Primitives.naturalGrayLight100
+  public static let colorContainerBaseInvertedblack = Primitives.bwLightBlack
+  public static let colorContainerBaseInvertedwhite = Primitives.bwWhite
+  public static let colorContainerBaseWhite = Primitives.bwWhite
+  public static let colorContainerBrandPrimaryLow = Primitives.magentaLight10
+  public static let colorContainerBrandPrimary = Primitives.magentaLight300
+  public static let colorContainerBrandPrimaryHigh = Primitives.magentaLight500
+  public static let colorContainerBrandSecondary = Primitives.bwLightBlack
+  public static let colorTextBasePrimary = Primitives.bwLightBlack
+  public static let colorTextBaseSecondary = Primitives.naturalGrayLight800
+  public static let colorTextBaseTertiary = Primitives.naturalGrayLight700
+  public static let colorTextBaseQuaternary = Primitives.naturalGrayLight600
+  public static let colorTextBaseWhite = Primitives.bwWhite
+  public static let colorTextBaseInvertedWhite = Primitives.bwWhite
+  public static let colorTextBrandPrimary = Primitives.magentaLight300
+  public static let colorTextBrandPrimaryHigh = Primitives.magentaLight500
+  public static let colorTextBrandPrimaryHigher = Primitives.magentaLight600
+  public static let colorTextBrandSecondary = Primitives.bwLightBlack
+  public static let colorBorderBrandPrimary = Primitives.magentaLight300
+  public static let colorBorderBrandPrimaryHigh = Primitives.magentaLight500
+  public static let colorBorderBrandSecondary = Primitives.bwLightBlack
+  public static let colorBorderBasePrimary = Primitives.bwLightBlack
+  public static let colorBorderBaseSecondary = Primitives.naturalGrayLight300
+  public static let colorBorderBaseTertiary = Primitives.naturalGrayLight200
+  public static let statusContainerSelected = Primitives.bwLightBlack
+  public static let statusContainerDisabled = Primitives.naturalGrayLight100
+  public static let statusContainerPositive = Primitives.greenLight10
+  public static let statusContainerNegative = Primitives.redLight10
+  public static let statusContainerInformative = Primitives.blueLight10
+  public static let statusBorderSelected = Primitives.bwLightBlack
+  public static let statusBorderDisabled = Primitives.alphaBlack16
+  public static let statusBorderPositive = Primitives.greenLight500
+  public static let statusBorderNegative = Primitives.redLight400
+  public static let statusBorderInformative = Primitives.blueLight300
+  public static let statusIconSelected = Primitives.bwLightBlack
+  public static let statusIconDisabled = Primitives.alphaBlack40
+  public static let statusIconDisabledWhite = Primitives.alphaWhite64
+  public static let statusIconPositive = Primitives.greenLight500
+  public static let statusIconNegative = Primitives.redLight400
+  public static let statusIconInformative = Primitives.blueLight300
+  public static let statusTextSelected = Primitives.bwLightBlack
+  public static let statusTextDisabled = Primitives.alphaBlack40
+  public static let statusTextDisabledWhite = Primitives.alphaWhite40
+  public static let statusTextPositive = Primitives.greenLight600
+  public static let statusTextNegative = Primitives.redLight500
+  public static let statusTextInformative = Primitives.blueLight500
+  public static let osReverse1 = Primitives.bwWhite
+  public static let osReverse2 = Primitives.bwLightBlack
+
+}
