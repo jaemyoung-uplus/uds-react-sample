@@ -3360,23 +3360,43 @@ export const themeVars = {
   }
 };
 
-// 🔧 고급 사용자용 - Primitive 직접 접근
+// 🔧 고급 사용자용 - Primitive 직접 접근 (실제 값 사용)
 export const primitives = {
   color: {
     magenta: {
       light: {
-        300: 'var(--primitive-magenta-light-300)',
-        500: 'var(--primitive-magenta-light-500)'
+        300: '#fa2993',
+        500: '#e10975'
+      },
+      dark: {
+        500: '#f91589',
+        600: '#ee53a1'
       }
     },
     bw: {
-      light: { black: 'var(--primitive-bw-light-black)' },
-      white: 'var(--primitive-bw-white)'
+      light: { black: '#1a1a1a' },
+      dark: { black: '#050505' },
+      white: '#ffffff'
+    },
+    naturalGray: {
+      light: {
+        50: '#f2f2f2',
+        500: '#969696',
+        800: '#474747'
+      },
+      dark: {
+        50: '#1f1f1f',
+        800: '#d1d1d1',
+        900: '#fcfcfc'
+      }
     }
   },
   size: {
-    16: 'var(--primitive-size-16)',
-    24: 'var(--primitive-size-24)'
+    16: '16',
+    20: '20',
+    24: '24',
+    28: '28',
+    36: '36'
   }
 };
 
@@ -3491,13 +3511,6 @@ export const ThemeProvider: React.FC<{
       '--layout-radius-medium': '8px',
       '--layout-radius-large': '12px',
 
-      // Primitive 토큰들 (고급 사용자용)
-      '--primitive-magenta-light-300': themeData?.magenta?.light?.["300"] || '#fa2993',
-      '--primitive-magenta-light-500': themeData?.magenta?.light?.["500"] || '#e10975',
-      '--primitive-bw-light-black': themeData?.bw?.light?.black || '#1a1a1a',
-      '--primitive-bw-white': themeData?.bw?.white || '#ffffff',
-      '--primitive-size-16': themeData?.["16"] || '16',
-      '--primitive-size-24': themeData?.["24"] || '24',
     };
 
     // CSS 변수 적용
