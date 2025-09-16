@@ -11,7 +11,7 @@ globalStyle('html, body', {
   fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif',
   fontSize: '16px',
   lineHeight: '1.5',
-  transition: 'background-color 0.3s ease, color 0.3s ease',
+  transition: 'background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
 });
 
 globalStyle('#root', {
@@ -23,7 +23,12 @@ globalStyle('#root', {
 globalStyle('button', {
   fontFamily: 'inherit',
   cursor: 'pointer',
-  transition: 'all 0.2s ease',
+  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+});
+
+// 모든 요소에 부드러운 테마 전환 적용
+globalStyle('*', {
+  transition: 'background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
 });
 
 globalStyle('::-webkit-scrollbar', {

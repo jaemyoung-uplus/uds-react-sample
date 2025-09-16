@@ -1,47 +1,6 @@
 import React from 'react';
-import { style } from '@vanilla-extract/css';
-import { useTheme, themeVars } from '../tokens/vanilla-extract/index';
-
-const container = style({
-  display: 'flex',
-  alignItems: 'center',
-  gap: themeVars.spacing.base,
-  padding: themeVars.spacing.base,
-  backgroundColor: themeVars.color.surface,
-  borderRadius: themeVars.borderRadius.large,
-  border: '1px solid #e2e8f0',
-  boxShadow: themeVars.shadow.small,
-});
-
-const select = style({
-  backgroundColor: themeVars.color.surfaceVariant,
-  color: themeVars.color.onSurface,
-  border: '1px solid #e2e8f0',
-  borderRadius: themeVars.borderRadius.medium,
-  padding: '8px 12px',
-  fontSize: themeVars.typography.body.fontSize,
-  cursor: 'pointer',
-  minWidth: '180px',
-});
-
-const toggleButton = style({
-  backgroundColor: themeVars.color.primary[500],
-  color: themeVars.color.onPrimary,
-  border: 'none',
-  borderRadius: themeVars.borderRadius.medium,
-  padding: themeVars.spacing.small,
-  fontSize: '18px',
-  cursor: 'pointer',
-  minWidth: '44px',
-  height: '44px',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  
-  ':hover': {
-    backgroundColor: themeVars.color.primary[600],
-  }
-});
+import { useTheme } from '../tokens/vanilla-extract/index';
+import * as styles from './ThemeToggle.css';
 
 export const ThemeToggle: React.FC = () => {
   const { currentTheme, setTheme, availableThemes, isDark } = useTheme();
@@ -63,15 +22,15 @@ export const ThemeToggle: React.FC = () => {
   };
 
   return (
-    <div className={container}>
-      <span style={{ fontSize: themeVars.typography.body.fontSize, fontWeight: '500' }}>
+    <div className={styles.container}>
+      <span className={styles.label}>
         🎨 테마
       </span>
-      
-      <select 
-        value={currentTheme} 
+
+      <select
+        value={currentTheme}
         onChange={(e) => setTheme(e.target.value as any)}
-        className={select}
+        className={styles.select}
       >
         {availableThemes.map(theme => (
           <option key={theme} value={theme}>
@@ -79,10 +38,10 @@ export const ThemeToggle: React.FC = () => {
           </option>
         ))}
       </select>
-      
-      <button 
+
+      <button
         onClick={handleQuickToggle}
-        className={toggleButton}
+        className={styles.toggleButton}
         title={isDark ? '라이트 모드로 전환' : '다크 모드로 전환'}
       >
         {isDark ? '☀️' : '🌙'}
